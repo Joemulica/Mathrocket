@@ -240,6 +240,28 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;heigh
 .m-btns .btn{font-size:19px;padding:10px 22px;background:rgba(255,255,255,.92);white-space:nowrap}
 @media (max-width:520px){.m-btns .btn{font-size:16px;padding:9px 14px}.m-cap{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 .m-btns .btn.go{background:var(--sun)}
+
+/* grown-ups layout */
+.gcard{background:var(--paper);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.gcard h3{margin:0;font-family:var(--display);font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.row.nowrap{flex-wrap:nowrap;width:100%}
+.row.nowrap select{flex:1;min-width:0}
+.row.nowrap .btn{flex:none}
+.row.end{align-items:flex-end}
+.grow{flex:1;min-width:180px}
+.mk{display:flex;flex-direction:column;gap:10px;background:var(--sky);border-radius:14px;padding:12px 14px}
+.mk-title{font-family:var(--display);font-weight:700;font-size:17px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:7px 14px;font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg.nums button{min-width:46px;padding:7px 0}
+.btn:disabled{opacity:.45;cursor:default}
+details.more{background:var(--paper);border-radius:16px;padding:10px 16px}
+.gcard details.more{background:var(--sky);padding:8px 14px}
+details.more summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer}
+details.more .inner{display:flex;flex-direction:column;gap:12px;padding-top:10px}
 </style>
 </head>
 <body>
@@ -306,66 +328,80 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;heigh
   <details class="grown" id="grown">
     <summary>Grown-ups</summary>
     <div class="gbody">
-      <label for="kidName">Player's name
-        <input id="kidName" type="text" maxlength="24" placeholder="e.g. Bradley" autocomplete="off">
-      </label>
-      <div class="row"><button class="btn solid" id="addMath" type="button">+ Add a math level</button></div>
-      <p class="note" id="editingNote"></p>
-      <label for="lvName">Level name
-        <input id="lvName" type="text" maxlength="20" autocomplete="off">
-      </label>
-      <label for="lvSub">Small label under the name
-        <input id="lvSub" type="text" maxlength="28" autocomplete="off">
-      </label>
-      <div class="maker" id="mathMaker">
-        <span class="mk-title">Fact maker</span>
-        <label for="mkOp">Kind of math
-          <select id="mkOp">
-            <option value="+">+ Adding</option>
-            <option value="−">− Taking away</option>
-            <option value="×">× Times tables</option>
-            <option value="÷">÷ Dividing</option>
-          </select>
+
+      <section class="gcard">
+        <h3>Player</h3>
+        <div class="two">
+          <label for="kidName">Name
+            <input id="kidName" type="text" maxlength="24" placeholder="e.g. Bradley" autocomplete="off">
+          </label>
+          <label for="voicePick">Voice
+            <span class="row nowrap"><select id="voicePick"></select><button class="btn" id="voiceTest" type="button">▶ Test</button></span>
+          </label>
+        </div>
+        <label class="check" for="helpOn"><input type="checkbox" id="helpOn"> Show the 💡 Show me button</label>
+      </section>
+
+      <section class="gcard">
+        <h3>Levels</h3>
+        <div class="row end">
+          <label for="lvPick" class="grow">Level to change
+            <select id="lvPick"></select>
+          </label>
+          <button class="btn solid" id="addMath" type="button">+ New level</button>
+        </div>
+        <label for="lvName">Level name
+          <input id="lvName" type="text" maxlength="20" autocomplete="off">
         </label>
-        <span class="note" id="mkWhich"></span>
-        <div class="tables" id="mkTables"></div>
-        <label for="mkUpTo"><span id="mkUpLabel">Up to</span>
-          <select id="mkUpTo"><option value="5">5</option><option value="10" selected>10</option><option value="12">12</option></select>
-        </label>
-        <p class="note" id="mkExample"></p>
-        <div class="row"><button class="btn" id="mkGo" type="button">Replace the list with these</button><button class="btn" id="mkAdd" type="button">Add these to the list</button></div>
-        <p class="note">Then tap Save this level. You can mix kinds of math in one level.</p>
-      </div>
-      <label for="wordEdit">Facts in this level (one per line, like 3 + 4, 9 - 2, 3 x 4 or 12 / 3)
-        <textarea id="wordEdit" spellcheck="false"></textarea>
-      </label>
-      <div class="row">
-        <button class="btn solid" id="saveWords" type="button">Save this level</button>
-        <button class="btn" id="restoreWords" type="button">Use the original facts</button>
-        <span class="note" id="saveNote" role="status"></span>
-      </div>
-      <label class="check" for="helpOn"><input type="checkbox" id="helpOn"> Show the 💡 Show me button (counting dots for small problems)</label>
-      <label for="voicePick">Voice
-        <select id="voicePick"></select>
-      </label>
-      <div class="row"><button class="btn" id="voiceTest" type="button">▶ Test this voice</button></div>
-      <label for="tripPick">Rocket trips (a different one plays each time a level's fuel tank fills up)
-        <select id="tripPick"></select>
-      </label>
-      <div class="row"><button class="btn" id="tripWatch" type="button">▶ Watch this trip</button></div>
-      <p class="note">The best voices are listed first. On an iPad or iPhone, you can download nicer ones in Settings → Accessibility → Spoken Content → Voices → English (look for “Enhanced” or “Premium,” like Ava or Zoe). On Windows, the Edge browser has very natural “Online (Natural)” voices.</p>
-      <p class="note">Tap the ↩ next to a known fact to send it back for more practice.</p>
-      <div class="row" id="resetRow"></div>
-      <div class="row" id="deleteRow"></div>
-      <p class="note">Progress saves by itself in this browser on this device. To move it to another device, copy the progress code here and load it there. A Word Rockets code works here too - it brings over the Times Tables stars.</p>
-      <label for="progCode">Progress code
-        <textarea id="progCode" spellcheck="false" placeholder="Tap Copy progress code, or paste a code from another device here"></textarea>
-      </label>
-      <div class="row">
-        <button class="btn solid" id="copyCode" type="button">Copy progress code</button>
-        <button class="btn" id="loadCode" type="button">Load this code</button>
-        <span class="note" id="codeNote" role="status"></span>
-      </div>
+        <div class="mk">
+          <span class="mk-title">What to practice</span>
+          <div class="seg" id="mkOps" role="group" aria-label="Kind of math"><button type="button" data-op="+">+ Add</button><button type="button" data-op="−">− Take away</button><button type="button" data-op="×">× Times</button><button type="button" data-op="÷">÷ Divide</button></div>
+          <span class="note" id="mkWhich"></span>
+          <div class="seg nums" id="mkTables" role="group" aria-label="Numbers"></div>
+          <div class="row"><span class="note" id="mkUpLabel"></span><div class="seg" id="mkUp" role="group" aria-label="Up to"><button type="button" data-up="5">5</button><button type="button" data-up="10">10</button><button type="button" data-up="12">12</button></div></div>
+          <p class="note" id="mkExample"></p>
+          <div class="row"><button class="btn solid" id="mkGo" type="button">Use these facts</button><span class="note" id="saveNote" role="status"></span></div>
+        </div>
+        <details class="more">
+          <summary>Or type the facts yourself</summary>
+          <div class="inner">
+            <label for="wordEdit">One per line, like 3 + 4, 9 - 2, 3 x 4 or 12 / 3
+              <textarea id="wordEdit" spellcheck="false"></textarea>
+            </label>
+            <div class="row"><button class="btn solid" id="saveWords" type="button">Save these facts</button><span class="note" id="handNote" role="status"></span></div>
+          </div>
+        </details>
+        <div class="row" id="lvTools"></div>
+      </section>
+
+      <section class="gcard">
+        <h3>Rocket trips</h3>
+        <p class="note">A different trip plays each time a level's fuel tank fills up. Preview them here.</p>
+        <span class="row nowrap"><select id="tripPick" aria-label="Rocket trip"></select><button class="btn" id="tripWatch" type="button">▶ Watch</button></span>
+      </section>
+
+      <details class="more">
+        <summary>Move progress to another device</summary>
+        <div class="inner">
+          <p class="note">Progress saves by itself on this device. To move it, copy the code here and load it on the other device. A Word Rockets code works too and brings over the Times Tables stars.</p>
+          <label for="progCode">Progress code
+            <textarea id="progCode" spellcheck="false" placeholder="Tap Copy progress code, or paste a code here"></textarea>
+          </label>
+          <div class="row">
+            <button class="btn solid" id="copyCode" type="button">Copy progress code</button>
+            <button class="btn" id="loadCode" type="button">Load this code</button>
+            <span class="note" id="codeNote" role="status"></span>
+          </div>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary>Tips</summary>
+        <div class="inner">
+          <p class="note">Tap ↩ next to a known fact to send it back for more practice.</p>
+          <p class="note">Nicer voices: on an iPad or iPhone, go to Settings → Accessibility → Spoken Content → Voices → English and download an “Enhanced” or “Premium” voice like Ava or Zoe. On Windows, the Edge browser has very natural “Online (Natural)” voices.</p>
+        </div>
+      </details>
     </div>
   </details>
 </div>
@@ -608,66 +644,62 @@ function renderShelf(){
 
 /* ---------- grown-ups ---------- */
 const MK={
-  "+":{which:"Adding which numbers?",up:"Plus up to",ex:(n,u)=>`Makes ${n} + 0, ${n} + 1 … ${n} + ${u}`,from:0},
-  "−":{which:"Taking away which numbers?",up:"Answers up to",ex:(n,u)=>`Makes ${n} − ${n}, ${n+1} − ${n} … ${n+u} − ${n}`,from:0},
-  "×":{which:"Which times tables?",up:"Times up to",ex:(n,u)=>`Makes ${n} × 1, ${n} × 2 … ${n} × ${u}`,from:0},
-  "÷":{which:"Dividing by which numbers?",up:"Answers up to",ex:(n,u)=>`Makes ${n} ÷ ${n}, ${n*2} ÷ ${n} … ${n*u} ÷ ${n}`,from:1}
+  "+":{which:"Adding which numbers?",up:"Plus up to",from:0},
+  "−":{which:"Taking away which numbers?",up:"Answers up to",from:0},
+  "×":{which:"Which times tables?",up:"Times up to",from:0},
+  "÷":{which:"Dividing by which numbers?",up:"Answers up to",from:1}
 };
+let mk={op:"+",nums:new Set(),up:10};
 function renderMaker(){
-  const op=$("mkOp").value,m=MK[op],was=new Set();
+  const m=MK[mk.op];
+  $("mkOps").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.op===mk.op));
   $("mkWhich").textContent=m.which;$("mkUpLabel").textContent=m.up;
-  let h="";for(let n=m.from;n<=12;n++)h+=`<label for="mk${n}"><input type="checkbox" id="mk${n}" value="${n}"${was.has(n)?" checked":""}> ${n}</label>`;
+  let h="";for(let n=m.from;n<=12;n++)h+=`<button type="button" data-n="${n}" aria-pressed="${mk.nums.has(n)}">${n}</button>`;
   $("mkTables").innerHTML=h;
-  $("mkTables").querySelectorAll("input").forEach(c=>c.onchange=mkExample);
+  $("mkTables").querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;mk.nums.has(n)?mk.nums.delete(n):mk.nums.add(n);b.setAttribute("aria-pressed",mk.nums.has(n));mkExample();});
+  $("mkUp").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.up===mk.up));
   mkExample();
 }
 function mkExample(){
-  const op=$("mkOp").value,ts=[...$("mkTables").querySelectorAll("input:checked")].map(c=>+c.value),u=+$("mkUpTo").value;
-  $("mkExample").textContent=ts.length?MK[op].ex(ts[0],u)+(ts.length>1?` (and the same for ${ts.slice(1).join(", ")})`:""):"";
+  const ts=[...mk.nums].sort((a,b)=>a-b),f=ts.length?makeFacts(mk.op,ts,mk.up):[];
+  $("mkExample").textContent=f.length?`${f.length} facts, like ${f.slice(0,3).join(", ")}${f.length>3?" …":""}`:"Tap one or more numbers.";
+  $("mkGo").disabled=!f.length;
 }
-function guessOp(){
-  const ops={};words(S.level).forEach(w=>{const f=parseFact(w);if(f)ops[f.op]=(ops[f.op]||0)+1;});
-  const top=Object.keys(ops).sort((a,b)=>ops[b]-ops[a])[0];
-  if(top){$("mkOp").value=top;}
-  renderMaker();
-  // tick the numbers that look like they're in this level
-  const ns=new Set(words(S.level).map(w=>{const f=parseFact(w);if(!f||f.op!==$("mkOp").value)return null;return f.op==="+"||f.op==="×"?f.a:f.b;}));
-  $("mkTables").querySelectorAll("input").forEach(c=>c.checked=ns.has(+c.value));
-  mkExample();
-}
+function describe(op,ts){const list=ts.length>1?ts.slice(0,-1).join(", ")+" and "+ts[ts.length-1]:String(ts[0]);let d=`${op} ${list}`;if(d.length>26)d=`${op} ${ts[0]} to ${ts[ts.length-1]}`;return d;}
 function renderGrown(){
+  $("kidName").value=S.name||"";$("helpOn").checked=S.help!==false;
+  $("lvPick").innerHTML=levels().map(l=>`<option value="${l.id}"${l.id===S.level?" selected":""}>${esc(lvName(l.id))}</option>`).join("");
+  $("lvName").value=lvName(S.level);
   $("wordEdit").value=words(S.level).join("\n");
-  $("lvName").value=lvName(S.level);$("lvSub").value=lvSub(S.level);
-  $("editingNote").innerHTML=`Editing the <b>${esc(lvName(S.level))}</b> level. Tap a different level up top to edit that one.`;
-  $("kidName").value=S.name||"";
-  $("helpOn").checked=S.help!==false;
-  $("saveNote").textContent="";
-  $("resetRow").innerHTML=`<button class="btn danger" id="resetLevel" type="button">Start this level over</button>`;
-  $("resetLevel").onclick=askReset;
-  $("restoreWords").hidden=!DEFAULTS[S.level];
-  guessOp();
-  renderDelete();
+  $("saveNote").textContent="";$("handNote").textContent="";
+  const sv=S.mk&&S.mk[S.level];
+  if(sv)mk={op:sv.op,nums:new Set(sv.nums),up:sv.up};
+  else{const ops={};words(S.level).forEach(w=>{const f=parseFact(w);if(f)ops[f.op]=(ops[f.op]||0)+1;});mk={op:Object.keys(ops).sort((a,b)=>ops[b]-ops[a])[0]||"+",nums:new Set(),up:10};}
+  renderMaker();
+  renderLevelTools();
 }
-function renderDelete(){
-  const r=$("deleteRow"),many=levels().length>1,removed=(S.removed||[]).length>0;
-  r.innerHTML=(many?`<button class="btn danger" id="delLevel" type="button">Delete this level</button>`:"")+(removed?`<button class="btn" id="unhide" type="button">Bring back the original levels</button>`:"");
+function renderLevelTools(){
+  const r=$("lvTools"),lv=S.level,many=levels().length>1,removed=(S.removed||[]).length>0,changed=!!(DEFAULTS[lv]&&S.lists[lv]);
+  r.innerHTML=`<button class="btn" id="resetLevel" type="button">Start this level over</button>`+(changed?`<button class="btn" id="restoreWords" type="button">Use the original facts</button>`:"")+(many?`<button class="btn danger" id="delLevel" type="button">Delete this level</button>`:"")+(removed?`<button class="btn" id="unhide" type="button">Bring back deleted levels</button>`:"");
+  $("resetLevel").onclick=askReset;
+  if(changed)$("restoreWords").onclick=()=>{delete S.lists[lv];if(S.mk)delete S.mk[lv];if(S.titles)delete S.titles[lv];D(lv).q=[];D(lv).n=0;save();current=null;renderAll();$("saveNote").textContent="Back to the original facts.";};
   if(many)$("delLevel").onclick=askDelete;
   if(removed)$("unhide").onclick=()=>{S.removed=[];save();renderAll();};
 }
 function askDelete(){
-  $("deleteRow").innerHTML=`<span class="note">Delete the <b>${esc(lvName(S.level))}</b> level and its stars?</span><button class="btn danger" id="yesDel" type="button">Yes, delete it</button><button class="btn" id="noDel" type="button">Cancel</button>`;
-  $("noDel").onclick=renderDelete;
+  $("lvTools").innerHTML=`<span class="note">Delete <b>${esc(lvName(S.level))}</b> and its stars?</span><button class="btn danger" id="yesDel" type="button">Yes, delete it</button><button class="btn" id="noDel" type="button">Cancel</button>`;
+  $("noDel").onclick=renderLevelTools;
   $("yesDel").onclick=()=>{
     const lv=S.level;
     if(DEFAULTS[lv]){S.removed=(S.removed||[]).concat(lv);}
-    else{S.custom=(S.custom||[]).filter(l=>l.id!==lv);delete S.lists[lv];delete S.prog[lv];if(S.decks)delete S.decks[lv];if(S.titles)delete S.titles[lv];}
+    else{S.custom=(S.custom||[]).filter(l=>l.id!==lv);delete S.lists[lv];delete S.prog[lv];if(S.decks)delete S.decks[lv];if(S.titles)delete S.titles[lv];if(S.mk)delete S.mk[lv];}
     S.level=levels()[0].id;current=null;last=null;resting=false;save();renderAll();
   };
 }
 function askReset(){
-  $("resetRow").innerHTML=`<span class="note">Clear all stars and known facts in this level?</span><button class="btn danger" id="yesReset" type="button">Yes, start over</button><button class="btn" id="noReset" type="button">Cancel</button>`;
-  $("yesReset").onclick=()=>{S.prog[S.level]={};D(S.level).q=[];D(S.level).n=0;save();current=null;resting=false;renderAll();};
-  $("noReset").onclick=renderGrown;
+  $("lvTools").innerHTML=`<span class="note">Clear all stars in <b>${esc(lvName(S.level))}</b>?</span><button class="btn danger" id="yesReset" type="button">Yes, start over</button><button class="btn" id="noReset" type="button">Cancel</button>`;
+  $("yesReset").onclick=()=>{S.prog[S.level]={};D(S.level).q=[];D(S.level).n=0;if(S.trips)delete S.trips[S.level];save();current=null;resting=false;renderAll();};
+  $("noReset").onclick=renderLevelTools;
 }
 
 /* ---------- rocket ---------- */
@@ -780,37 +812,38 @@ $("voiceTest").onclick=()=>{audio();say(`Great job${S.name?", "+S.name:""}! Your
 pickVoice();
 $("kidName").addEventListener("input",e=>{S.name=e.target.value.trim();save();renderTabs();});
 $("helpOn").addEventListener("change",e=>{S.help=e.target.checked;save();if(!locked)renderPad();});
-$("mkOp").addEventListener("change",renderMaker);
-$("mkUpTo").addEventListener("change",mkExample);
+$("lvPick").addEventListener("change",e=>{S.level=e.target.value;save();current=null;last=null;resting=false;renderAll();});
+$("lvName").addEventListener("input",e=>{S.titles=S.titles||{};S.titles[S.level]=Object.assign({},T(S.level),{name:e.target.value.trim()});save();renderTabs();const o=$("lvPick").selectedOptions[0];if(o)o.textContent=lvName(S.level);});
+$("mkOps").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(mk.op===b.dataset.op)return;mk.op=b.dataset.op;mk.nums=new Set();renderMaker();});
+$("mkUp").querySelectorAll("button").forEach(b=>b.onclick=()=>{mk.up=+b.dataset.up;renderMaker();});
+function setList(lv,list){if(JSON.stringify(list)!==JSON.stringify(words(lv))){S.lists[lv]=list;D(lv).q=[];D(lv).n=0;current=null;}}
+function afterListChange(){save();renderTabs();renderTank();renderPad();renderShelf();$("wordEdit").value=words(S.level).join("\n");renderLevelTools();}
+$("mkGo").onclick=()=>{
+  const ts=[...mk.nums].sort((a,b)=>a-b);if(!ts.length)return;
+  const lv=S.level,f=makeFacts(mk.op,ts,mk.up);
+  setList(lv,f);S.mk=S.mk||{};S.mk[lv]={op:mk.op,nums:ts,up:mk.up};
+  S.titles=S.titles||{};S.titles[lv]=Object.assign({},T(lv),{sub:describe(mk.op,ts)});
+  afterListChange();
+  $("saveNote").textContent=`Saved! ${lvName(lv)} has ${f.length} facts now.`;
+};
 $("saveWords").onclick=()=>{
   let skipped=0;
   const items=$("wordEdit").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>{const f=parseFact(s);if(!f){skipped++;return null;}return norm(f);}).filter(Boolean);
-  const list=[...new Set(items)];
-  if(!list.length){$("saveNote").textContent="Add at least one fact first, like 3 + 4.";return;}
-  S.titles=S.titles||{};S.titles[S.level]={name:$("lvName").value.trim(),sub:$("lvSub").value.trim()};
-  if(JSON.stringify(list)!==JSON.stringify(words(S.level))){S.lists[S.level]=list;D(S.level).q=[];D(S.level).n=0;current=null;}
-  save();renderTabs();renderTank();renderPad();renderShelf();
-  $("editingNote").innerHTML=`Editing the <b>${esc(lvName(S.level))}</b> level. Tap a different level up top to edit that one.`;
-  $("wordEdit").value=list.join("\n");
-  $("saveNote").textContent=`Saved! ${list.length} facts in this level.`+(skipped?` Skipped ${skipped} line${skipped>1?"s":""} that didn't work (answers have to be whole numbers, 0 or more).`:"");
+  const list=[...new Set(items)],lv=S.level;
+  if(!list.length){$("handNote").textContent="Add at least one fact first, like 3 + 4.";return;}
+  setList(lv,list);if(S.mk)delete S.mk[lv];
+  afterListChange();
+  $("handNote").textContent=`Saved! ${list.length} facts.`+(skipped?` Skipped ${skipped} that didn't work (answers have to be whole numbers, 0 or more).`:"");
 };
 function addLvl(){
   S.custom=S.custom||[];
   const id="c"+Date.now().toString(36);
   S.custom.push({id,name:"New Math",sub:"My facts",c:COLORS[S.custom.length%COLORS.length]});
   S.lists[id]=[];S.level=id;current=null;last=null;resting=false;save();renderAll();
-  $("saveNote").textContent="New level added! Pick the kind of math and numbers in the Fact maker, tap Replace the list with these, then Save this level.";
+  $("saveNote").textContent="New level added! Give it a name, pick what to practice, then tap Use these facts.";
   $("lvName").focus();$("lvName").select();
 }
 $("addMath").onclick=addLvl;
-function mkFacts(){
-  const ts=[...$("mkTables").querySelectorAll("input:checked")].map(c=>+c.value);
-  if(!ts.length){$("saveNote").textContent="Pick at least one number first.";return null;}
-  return makeFacts($("mkOp").value,ts,+$("mkUpTo").value);
-}
-$("mkGo").onclick=()=>{const f=mkFacts();if(!f)return;$("wordEdit").value=f.join("\n");$("saveNote").textContent=`${f.length} facts are in the list. Tap Save this level to use them.`;};
-$("mkAdd").onclick=()=>{const f=mkFacts();if(!f)return;const cur=$("wordEdit").value.trim();$("wordEdit").value=(cur?cur+"\n":"")+f.join("\n");$("saveNote").textContent=`Added ${f.length} facts. Tap Save this level to use them.`;};
-$("restoreWords").onclick=()=>{delete S.lists[S.level];save();current=null;renderAll();$("saveNote").textContent="Back to the original list.";};
 $("copyCode").onclick=()=>{
   const code="MR1:"+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,lists:S.lists,prog:S.prog,titles:S.titles||{},custom:S.custom||[],removed:S.removed||[],help:S.help,trips:S.trips||{}}))));
   const ta=$("progCode");ta.value=code;ta.focus();ta.select();
